@@ -4,8 +4,7 @@ int height(TreeNode* root) {
     if (root == nullptr) return 0;         
 
     int lh = height(root->left);            
-    int rh = height(root->right);
-    // if (lh == -1) return -1;            
+    int rh = height(root->right);       
 
     if (rh == -1 || lh ==-1) return -1;             
 
