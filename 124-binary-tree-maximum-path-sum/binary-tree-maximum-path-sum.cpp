@@ -9,7 +9,7 @@ public:
     
     int Tsum(TreeNode* root , int &maxsum ) {
 
-        if(root == NULL){return 0 ;}
+        if(root == nullptr ){return 0 ;}
 
         int lsum = Tsum(root -> left , maxsum);
         int rsum = Tsum(root -> right , maxsum);
