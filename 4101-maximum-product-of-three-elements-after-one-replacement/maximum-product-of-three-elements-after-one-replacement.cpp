@@ -1,8 +1,12 @@
 class Solution {
 public:
     long long maxProduct(vector<int>& nums) {
-        sort(nums.begin(), nums.end(), [](int a, int b) {
-        return abs(a) > abs(b);});
-    return (llabs((long long)nums[0] * nums[1])* 100000LL );
+        long long a = 0, b = 0;  
+            for (int x : nums) {
+            long long v = llabs((long long)x);
+            if (v > a) { b = a; a = v; }
+            else if (v > b) b = v;
+        }
+        return a * b * 100000LL;
     }
 };
