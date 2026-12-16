@@ -6,7 +6,7 @@ public:
 
         for (int i = 1; i < n; i++) {
             if (nums[i] < nums[i-1]) {
-                l = max(l, d);      
+                l = d;      
                 d = i;
             }
             if (d > 0) {
