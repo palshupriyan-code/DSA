@@ -1,17 +1,31 @@
 class Solution {
 public:
-    void preorder(TreeNode* root, vector<int>& result) {
-        if (root == NULL) {
-            return;
-        }
-        result.push_back(root->val);   
-        preorder(root->left, result); 
-        preorder(root->right, result);
-    }
-
     vector<int> preorderTraversal(TreeNode* root) {
-        vector<int> result;
-        preorder(root, result);
-        return result;
+        vector <int> preorder; 
+        TreeNode *cur = root ; 
+        while(cur!=nullptr){
+            if(cur->left == nullptr){
+                preorder.push_back(cur->val);
+                cur=cur->right;
+            }
+            else{
+                TreeNode* prev = cur->left;
+
+                while(prev->right&&prev->right!=cur){
+                    prev=prev->right;
+                }
+
+                if(prev->right==nullptr){
+                    prev->right = cur;
+                    preorder.push_back(cur->val);
+                    cur =cur->left ;  
+                }
+                else{
+                    prev->right=nullptr;
+                    cur = cur->right;
+                }
+            }
+        }
+        return preorder; 
     }
 };
