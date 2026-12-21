@@ -11,12 +11,16 @@ public:
         while(!q.empty()){
             TreeNode* curNode=q.front(); q.pop();
             if(curNode==NULL){s.append("#,");}
-            else s.append(to_string(curNode->val)+",");
-
-            if(curNode!=nullptr){
+            else {s.append
+                (to_string(curNode->val)+",");
                 q.push(curNode->left);
                 q.push(curNode->right);
             }
+
+            // if(curNode!=nullptr){
+            //     q.push(curNode->left);
+            //     q.push(curNode->right);
+            // }
         }
         return s ; 
     }
