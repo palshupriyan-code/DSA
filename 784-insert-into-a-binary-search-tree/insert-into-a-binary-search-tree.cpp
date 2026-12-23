@@ -1,19 +1,19 @@
 class Solution {
 public:
-    TreeNode* insertIntoBST(TreeNode* root, int val) {
-        if(!root) return new TreeNode(val);
+    TreeNode* insertIntoBST(TreeNode* root, int key) {
+        if(!root) return new TreeNode(key);
         TreeNode *cur = root;
         while(cur){
-            if(cur->val > val){
+            if(cur->val > key){
                 if(!cur->left){
-                    cur->left = new TreeNode(val);
+                    cur->left = new TreeNode(key);
                     return root;
                 }
                 cur=cur->left;
             }
             else{
                 if(!cur->right){
-                    cur->right = new TreeNode(val);
+                    cur->right = new TreeNode(key);
                     return root;
                 }
                 cur=cur->right;
