@@ -1,7 +1,7 @@
 class Solution {
 private:
     void inorder(TreeNode* root, int k, int& count, int& ans) {
-        if (root == nullptr || count >= k) return;
+        if (root == nullptr) return;
 
         inorder(root->left, k, count, ans);
 
@@ -10,7 +10,7 @@ private:
             ans = root->val;
             return;
         }
-
+        
         inorder(root->right, k, count, ans);
     }
 
