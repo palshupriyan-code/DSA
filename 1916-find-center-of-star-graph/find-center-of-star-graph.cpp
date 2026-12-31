@@ -1,8 +1,6 @@
 class Solution {
 public:
     int findCenter(vector<vector<int>>& edges) {
-       vector <int> l1 = edges[0];
-       vector <int> l2 = edges[1];
         if(edges[0][0]==edges[1][0] || edges[0][0]==edges[1][1]){
             return edges[0][0];
         }
